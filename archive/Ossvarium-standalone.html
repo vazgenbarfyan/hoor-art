@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>hoor-art — Vol. I</title>
+
+<meta name="ext-resource-dependency" content="assets/sketch-01.jpg" data-resource-id="sketch01" />
+<meta name="ext-resource-dependency" content="assets/sketch-02.jpg" data-resource-id="sketch02" />
+<meta name="ext-resource-dependency" content="assets/sketch-03.jpg" data-resource-id="sketch03" />
+<meta name="ext-resource-dependency" content="assets/sketch-04.jpg" data-resource-id="sketch04" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Cinzel:wght@400;500;700&family=JetBrains+Mono:wght@300;400;500&family=Italianno&family=Dancing+Script:wght@500;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.3/dist/index.global.min.js"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          bone: "#F2EDE0",
+          ink: "#0B0A08",
+          wine: "#1A0F14",
+          blood: "#9B1C1C",
+          bloodDeep: "#6B0F0F",
+          bloodLight: "#D14848",
+          ember: "#C73030",
+        },
+        fontFamily: {
+          display: ['"UnifrakturCook"', "serif"],
+          hand: ['"Italianno"', "cursive"],
+          scribble: ['"Caveat"', "cursive"],
+          grotesque: ['"Cinzel"', "serif"],
+          mono: ['"JetBrains Mono"', "ui-monospace", "monospace"],
+        },
+      },
+    },
+  };
+</script>
+
+<style>
+  html, body { background:#0B0A08; color:#F2EDE0; }
+  body {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    -webkit-font-smoothing: antialiased;
+  }
+  .font-display { font-weight: 700; }
+  .font-hand { font-weight: 400; }
+  .font-scribble { font-weight: 700; }
+  /* lush backdrop — warm charcoal with deep wine glow */
+  .stage-bg {
+    background:
+      radial-gradient(ellipse 70% 45% at 50% 0%, rgba(155,28,28,0.05), transparent 60%),
+      radial-gradient(ellipse 55% 40% at 100% 100%, rgba(107,15,15,0.09), transparent 55%),
+      radial-gradient(ellipse 55% 40% at 0% 80%, rgba(155,28,28,0.03), transparent 60%),
+      #0B0A08;
+  }
+  /* blood-foil gradient used on accents */
+  .blood-foil {
+    background: linear-gradient(135deg, #6B0F0F 0%, #C73030 40%, #E85858 50%, #C73030 60%, #6B0F0F 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .ink-card {
+    background:
+      radial-gradient(ellipse at top, rgba(155,28,28,0.06), transparent 60%),
+      #0F0D0A;
+  }
+  /* hide scrollbar ornament */
+  ::-webkit-scrollbar { width: 6px; height:6px; }
+  ::-webkit-scrollbar-thumb { background: rgba(242,237,224,0.12); }
+  ::-webkit-scrollbar-track { background: #0B0A08; }
+  ::selection { background: #C73030; color:#F2EDE0; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeInDown { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+  .anim-fade { animation: fadeIn 1400ms cubic-bezier(0.2,0.7,0.2,1) both; }
+  .anim-fade-long { animation: fadeIn 1800ms cubic-bezier(0.2,0.7,0.2,1) both; }
+  .anim-up { animation: fadeInUp 1200ms cubic-bezier(0.2,0.7,0.2,1) both; }
+  .anim-down { animation: fadeInDown 1200ms cubic-bezier(0.2,0.7,0.2,1) both; }
+  @keyframes slideInRight { from { transform: translateX(40px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes sigilFlicker {
+    0% { opacity: 0.35; }
+    20% { opacity: 1; }
+    40% { opacity: 0.6; }
+    60% { opacity: 1; }
+    80% { opacity: 0.25; }
+    100% { opacity: 0.95; }
+  }
+  @keyframes handwrite {
+    from { stroke-dashoffset: 2000; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes breathe {
+    0%, 100% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(1.02); opacity: 1; }
+  }
+</style>
+</head>
+<body class="stage-bg">
+  <template id="__bundler_thumbnail" data-bg-color="#0B0A08">
+    <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="thumbBlood" x1="0" y1="0" x2="1200" y2="800">
+          <stop offset="0" stop-color="#8A1616"/>
+          <stop offset="0.5" stop-color="#E85858"/>
+          <stop offset="1" stop-color="#8A1616"/>
+        </linearGradient>
+      </defs>
+      <rect width="1200" height="800" fill="#0B0A08"/>
+      <text x="600" y="440" text-anchor="middle" font-family="Georgia, serif" font-size="260" font-style="italic" fill="url(#thumbBlood)" stroke="#0B0A08" stroke-width="8" paint-order="stroke">hoor-art</text>
+      <g transform="translate(600,560)" stroke="#C73030" stroke-width="2" fill="none" opacity="0.8">
+        <circle r="14"/>
+        <path d="M -30 0 L 30 0 M 0 -30 L 0 30"/>
+      </g>
+    </svg>
+  </template>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/framer-motion@11.2.10/dist/framer-motion.js"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <script type="text/babel" src="app-standalone.jsx"></script>
+</body>
+</html>
